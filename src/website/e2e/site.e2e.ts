@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { camVideo } from '../playwright.config';
 import pkg from '../package.json' with { type: 'json' };
-import { APP_STORE } from '../src/lib/landing';
+import { appStore } from '../src/lib/landing';
 
 const { version } = pkg;
 
@@ -57,7 +57,7 @@ test('home page: pricing, the App Store link, the transfer illustration', async 
 		await expect(pricing.locator('.plan')).toHaveCount(2);
 		await expect(pricing.locator('.plan.featured .price')).toContainText('US$2.99');
 		await expect(pricing.locator('a.store')).toHaveText(['App Store']);
-		await expect(pricing.locator('a.store')).toHaveAttribute('href', APP_STORE);
+		await expect(pricing.locator('a.store')).toHaveAttribute('href', appStore('site-pricing'));
 		await expect(page.locator('.hero-visual svg[role="img"]')).toBeVisible();
 	}
 });
@@ -69,7 +69,7 @@ test('home page: each app links where to get it', async ({ page }) => {
 	await expect(cards.nth(0).locator('a.store')).toHaveText(['发送文件', '接收']);
 	await expect(cards.nth(0).locator('a.store').first()).toHaveAttribute('href', '/zh/send');
 	await expect(cards.nth(1).locator('a.store')).toHaveText(['App Store']);
-	await expect(cards.nth(1).locator('a.store')).toHaveAttribute('href', APP_STORE);
+	await expect(cards.nth(1).locator('a.store')).toHaveAttribute('href', appStore('site-apps'));
 	await expect(cards.nth(2).locator('a.store')).toHaveText(['下载 APK']);
 	await expect(cards.nth(2).locator('a.store')).toHaveAttribute(
 		'href',

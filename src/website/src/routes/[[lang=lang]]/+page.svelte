@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { t as tr, path, type Key } from '#lib/i18n';
-	import { APP_STORE, LANDING } from '#lib/landing';
+	import { appStore, LANDING } from '#lib/landing';
 	import { COMPANY, LEGAL } from '#lib/legal';
 	import { BUILD, REPO } from '#lib/build';
 	import Mark from '#lib/ui/Mark.svelte';
@@ -26,7 +26,7 @@
 			{ label: c.hero.send, href: path(lang, 'send') },
 			{ label: c.hero.recv, href: path(lang, 'recv') }
 		],
-		[{ label: 'App Store', href: APP_STORE, external: true }],
+		[{ label: 'App Store', href: appStore('site-apps'), external: true }],
 		[{ label: c.apps.apk, href: asset('android.apk'), external: true }],
 		[
 			{ label: 'macOS', href: asset('macos-universal.dmg'), external: true },
@@ -195,7 +195,7 @@
 					<h3>{c.pricing.store.name}</h3>
 					<p class="price">{c.pricing.store.price} <small>{c.pricing.store.per}</small></p>
 					<div class="stores">
-						<a class="store" href={APP_STORE} rel="external">App Store</a>
+						<a class="store" href={appStore('site-pricing')} rel="external">App Store</a>
 					</div>
 				</div>
 			</div>

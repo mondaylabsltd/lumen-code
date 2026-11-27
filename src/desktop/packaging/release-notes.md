@@ -27,7 +27,7 @@ Not measured for this version: the Galaxy S22 with the Android app, and Windows 
 | Windows 10/11 (x86_64) | `LumenCode-<version>-windows-x86_64.zip` — unzip and run `Lumen Code.exe` |
 | Linux (x86_64, aarch64) | `LumenCode-<version>-linux-<arch>.tar.gz` — see `README.txt` inside (Vulkan, Wayland or X11) |
 | Android 10 or later | `LumenCode-<version>-android.apk` — signed by MONDAY LABS LTD; allow installs from your browser or file manager when Android asks |
-| iPhone (iOS 17 or later) | [App Store](https://apps.apple.com/app/lumen-code/id6838220301) |
+| iPhone (iOS 17 or later) | [App Store](https://apps.apple.com/app/apple-store/id6838220301?pt=126581639&mt=8&ct=github-release) |
 
 The Windows build is not code-signed yet, so SmartScreen warns on first launch: choose "More info" > "Run anyway". The webcam receiver is tested on macOS. The Windows (Media Foundation) and Linux (Video4Linux) camera code is new and has not been tested on real machines; reports are welcome.
 

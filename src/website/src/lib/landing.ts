@@ -5,9 +5,13 @@ import type { Lang } from './i18n';
 
 /** One price worldwide for the iPhone app, paid once; the App Store converts it. */
 export const PRICE = 'US$2.99';
-/** The iPhone app (no country in the path: Apple opens the visitor's own storefront). The
- * Android app is not in a store: a signed APK on each GitHub release. */
-export const APP_STORE = 'https://apps.apple.com/app/lumen-code/id6838220301';
+/** The iPhone app as an App Store campaign link: pt is the provider, ct names the place the
+ * link sits, and App Analytics counts views, downloads and sales per ct (only from users who
+ * share analytics, and only once a campaign has 5 installs). No country in the path: Apple
+ * opens the visitor's own storefront. The Android app is not in a store: a signed APK on
+ * each GitHub release. */
+export const appStore = (ct: 'site-apps' | 'site-pricing') =>
+	`https://apps.apple.com/app/apple-store/id6838220301?pt=126581639&mt=8&ct=${ct}`;
 
 interface Plan {
 	name: string;
