@@ -52,9 +52,9 @@ bun run build          # 预渲染页面和 Cloudflare Worker，输出到 .svelt
 
 各子目录的说明文档只有英文版。
 
-桌面版安装包在 [Releases](https://github.com/mondaylabsltd/lumen-code/releases) 页面：已签名并经过公证的 macOS 镜像，以及 Windows、Linux 压缩包。桌面版在 macOS 上测试过；Windows、Linux 版（含摄像头接收）是新加的，还没有在真机上试过。
+桌面版和 Android 应用在 [Releases](https://github.com/mondaylabsltd/lumen-code/releases) 页面：已签名并经过公证的 macOS 镜像，Windows、Linux 压缩包，以及签名的 APK。桌面版在 macOS 上测试过；Windows、Linux 版（含摄像头接收）是新加的，还没有在真机上试过。
 
-iPhone 和 Android 应用即将上架 App Store 和 Google Play，定价 US$2.99，一次买断（不订阅、不内购、无广告）。网页版和桌面版继续免费，任何人也都可以从本仓库免费编译所有应用。
+iPhone 应用已在 [App Store](https://apps.apple.com/app/lumen-code/id6838220301) 上架，定价 US$2.99，一次买断（不订阅、不内购、无广告）。网页版、桌面版和 Android APK 免费，任何人也都可以从本仓库免费编译所有应用。
 
 ## 在自己的项目里使用
 

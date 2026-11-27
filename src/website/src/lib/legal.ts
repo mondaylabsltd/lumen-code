@@ -2,7 +2,7 @@
 // with app.html, browser storage, permissions and store reports; never promise absolute immunity.
 import type { Lang } from './i18n';
 
-export const UPDATED = '2026-11-03';
+export const UPDATED = '2026-11-27';
 export const COMPANY = 'MONDAY LABS LTD';
 export const CONTACT = 'hello@mondaylabs.ltd';
 const LICENSE = 'https://github.com/mondaylabsltd/lumen-code/blob/main/LICENSE';
@@ -30,7 +30,7 @@ const en: Legal = {
 	privacy: {
 		title: 'Privacy Policy',
 		description:
-			'Files and camera images are processed locally. What the website, app stores and support email handle.',
+			'Files and camera images are processed locally. What the website, the App Store and support email handle.',
 		sections: [
 			{
 				h: 'Files stay under your control',
@@ -47,9 +47,9 @@ const en: Legal = {
 				]
 			},
 			{
-				h: 'Stores and email',
+				h: 'App Store and email',
 				p: [
-					'Apple and Google process purchases under their own policies. We may receive sales and technical crash reports, but not payment-card details or transferred files. If you email us, we use your address and message to handle the conversation.'
+					'Apple processes App Store purchases under its own policies. We may receive sales and technical crash reports from Apple, but not payment-card details or transferred files. The Android app from GitHub Releases sends us nothing. If you email us, we use your address and message to handle the conversation.'
 				]
 			},
 			{
@@ -95,7 +95,7 @@ const en: Legal = {
 			{
 				h: 'Purchases and maintenance',
 				p: [
-					'Mobile store apps are a one-time purchase, without a subscription. Android and iPhone are purchased separately; the price shown by the store at purchase applies. Stores process payments, and refunds follow their procedures and applicable law. Apple’s standard app licence applies to App Store purchases.',
+					'The iPhone app is a one-time purchase on the App Store, without a subscription; the price shown by the store at purchase applies. Apple processes payments, refunds follow its procedures and applicable law, and Apple’s standard app licence applies. The Android app is a free download from GitHub Releases under the MIT License.',
 					'Buying an app does not include custom development, a support response deadline, future features or perpetual updates. We may change or stop the website or future maintenance. Installed apps perform transfers locally without our servers.'
 				]
 			},
@@ -123,7 +123,7 @@ const zh: Legal = {
 	home: '首页',
 	privacy: {
 		title: '隐私政策',
-		description: '文件和相机画面在本地处理；简要说明网站、应用商店及联系邮件会处理哪些信息。',
+		description: '文件和相机画面在本地处理；简要说明网站、App Store 及联系邮件会处理哪些信息。',
 		sections: [
 			{
 				h: '文件由你掌握',
@@ -140,9 +140,9 @@ const zh: Legal = {
 				]
 			},
 			{
-				h: '商店与邮件',
+				h: 'App Store 与邮件',
 				p: [
-					'Apple、Google 按各自政策处理购买。我们可能收到销售及技术崩溃报告，但不会收到银行卡信息或传输文件。你发来邮件时，我们使用邮件地址和内容处理沟通。'
+					'Apple 按其政策处理 App Store 购买。我们可能从 Apple 收到销售及技术崩溃报告，但不会收到银行卡信息或传输文件。从 GitHub Releases 下载的 Android 应用不向我们发送任何信息。你发来邮件时，我们使用邮件地址和内容处理沟通。'
 				]
 			},
 			{
@@ -187,7 +187,7 @@ const zh: Legal = {
 			{
 				h: '购买与维护',
 				p: [
-					'手机商店版采用一次购买，无需订阅。Android 与 iPhone 分别购买，价格以购买时的商店页面为准。商店负责付款处理，退款按商店流程和适用法律办理；App Store 购买适用 Apple 标准应用许可。',
+					'iPhone 应用在 App Store 一次购买，无需订阅，价格以购买时的商店页面为准。Apple 负责付款处理，退款按其流程和适用法律办理，并适用 Apple 标准应用许可。Android 应用在 GitHub Releases 免费下载，按 MIT 许可证提供。',
 					'购买不包含定制开发、承诺时限的支持、新功能或永久更新。我们可能调整或停止网站及后续维护；已安装应用在本地传输，不依赖我们的服务器。'
 				]
 			},

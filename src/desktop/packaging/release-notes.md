@@ -19,16 +19,18 @@ What a camera needs differs: an iPhone 15 Pro or a Galaxy S22 reads cells of 3.5
 
 Not measured for this version: the Galaxy S22 with the Android app, and Windows and Linux with a camera.
 
-## Desktop downloads
+## Downloads
 
 | System | File |
 |---|---|
 | macOS (Apple silicon and Intel) | `LumenCode-<version>-macos-universal.dmg` — signed and notarized; `-arm64` / `-x86_64` images are smaller |
 | Windows 10/11 (x86_64) | `LumenCode-<version>-windows-x86_64.zip` — unzip and run `Lumen Code.exe` |
 | Linux (x86_64, aarch64) | `LumenCode-<version>-linux-<arch>.tar.gz` — see `README.txt` inside (Vulkan, Wayland or X11) |
+| Android 10 or later | `LumenCode-<version>-android.apk` — signed by MONDAY LABS LTD; allow installs from your browser or file manager when Android asks |
+| iPhone (iOS 17 or later) | [App Store](https://apps.apple.com/app/lumen-code/id6838220301) |
 
 The Windows build is not code-signed yet, so SmartScreen warns on first launch: choose "More info" > "Run anyway". The webcam receiver is tested on macOS. The Windows (Media Foundation) and Linux (Video4Linux) camera code is new and has not been tested on real machines; reports are welcome.
 
-Phones: the iPhone and Android apps are coming to the App Store and Google Play; the web version at https://lumencode.link works in any browser with a camera, and every version sends to every other.
+The web version at https://lumencode.link works in any browser with a camera, and every version sends to every other.
 
-Checksums: `SHA256SUMS` (Windows, Linux) and `SHA256SUMS-macos` (macOS images, attached by hand after signing).
+Checksums: `SHA256SUMS` (Windows, Linux), `SHA256SUMS-macos` (macOS images) and `SHA256SUMS-android` (the APK); the last two are attached by hand after signing.

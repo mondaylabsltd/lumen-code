@@ -1,6 +1,9 @@
 # Lumen Code 上架资料
 
-当前准备版本：**1.2.2**（iOS build 7，Android versionCode 8）。
+当前版本：**1.2.2**（iOS build 7，Android versionCode 8）。
+
+- iPhone 应用 2026-11 已在 App Store 上架：https://apps.apple.com/app/lumen-code/id6838220301（中国大陆未开放，需要 ICP 备案、安全评估和 AIGC 声明）。
+- Android 不上架 Google Play（2026-11-27 决定）。签名 APK 随每个 GitHub Release 发布，文件名 `LumenCode-<版本>-android.apk`，用 `src/android/scripts/release-apk.sh vX.Y.Z --upload` 构建、核对签名并上传；官网的“下载 APK”指向它。`google-play/` 目录仅作存档。
 
 先看 [1.2.2 发布资料总览](releases/1.2.2.md)，其中列出了已签名的 Android 包、iOS archive、桌面正式下载和各平台的验证情况；此前的版本见 [1.2.1](releases/1.2.1.md)、[1.2.0](releases/1.2.0.md)、[1.1.1](releases/1.1.1.md)、[1.0.1](releases/1.0.1.md)。商店提交由账号持有人操作。
 

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { camVideo } from '../playwright.config';
 import pkg from '../package.json' with { type: 'json' };
+import { APP_STORE } from '../src/lib/landing';
 
 const { version } = pkg;
 
@@ -49,18 +50,14 @@ for (const [url, title, text] of pages) {
 	});
 }
 
-test('home page: pricing, the store apps not yet published, the transfer illustration', async ({
-	page
-}) => {
-	for (const [url, soon] of [
-		['/', 'Coming soon'],
-		['/zh', '即将上架']
-	]) {
+test('home page: pricing, the App Store link, the transfer illustration', async ({ page }) => {
+	for (const url of ['/', '/zh']) {
 		await page.goto(url);
 		const pricing = page.locator('#pricing');
 		await expect(pricing.locator('.plan')).toHaveCount(2);
 		await expect(pricing.locator('.plan.featured .price')).toContainText('US$2.99');
-		await expect(pricing.locator('.store')).toHaveText([soon]);
+		await expect(pricing.locator('a.store')).toHaveText(['App Store']);
+		await expect(pricing.locator('a.store')).toHaveAttribute('href', APP_STORE);
 		await expect(page.locator('.hero-visual svg[role="img"]')).toBeVisible();
 	}
 });
@@ -71,7 +68,13 @@ test('home page: each app links where to get it', async ({ page }) => {
 	await expect(cards).toHaveCount(4);
 	await expect(cards.nth(0).locator('a.store')).toHaveText(['发送文件', '接收']);
 	await expect(cards.nth(0).locator('a.store').first()).toHaveAttribute('href', '/zh/send');
-	for (const i of [1, 2]) await expect(cards.nth(i).locator('.store')).toHaveText(['即将上架']);
+	await expect(cards.nth(1).locator('a.store')).toHaveText(['App Store']);
+	await expect(cards.nth(1).locator('a.store')).toHaveAttribute('href', APP_STORE);
+	await expect(cards.nth(2).locator('a.store')).toHaveText(['下载 APK']);
+	await expect(cards.nth(2).locator('a.store')).toHaveAttribute(
+		'href',
+		`https://github.com/mondaylabsltd/lumen-code/releases/download/v${pkg.version}/LumenCode-${pkg.version}-android.apk`
+	);
 	const files = await cards
 		.nth(3)
 		.locator('a.store')

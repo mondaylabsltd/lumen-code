@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { t as tr, path, type Key } from '#lib/i18n';
-	import { LANDING, STORES } from '#lib/landing';
+	import { APP_STORE, LANDING } from '#lib/landing';
 	import { COMPANY, LEGAL } from '#lib/legal';
 	import { BUILD, REPO } from '#lib/build';
 	import Mark from '#lib/ui/Mark.svelte';
@@ -15,21 +15,19 @@
 	const c = $derived(LANDING[lang]);
 	const zh = $derived(lang === 'zh');
 	const buildGuide = `${REPO}#native-apps-ios-android-desktop`;
-	// the desktop files of this version's GitHub release (names from build-macos-app.sh and
-	// desktop-packages.yml)
+	// the files of this version's GitHub release (names from build-macos-app.sh,
+	// desktop-packages.yml and the APK attached by hand)
 	const asset = (file: string) =>
 		`${REPO}/releases/download/v${BUILD.version}/LumenCode-${BUILD.version}-${file}`;
 	type Link = { label: string; href: string; external?: boolean };
-	const store = (label: string, href: string | null): Link[] =>
-		href ? [{ label, href, external: true }] : [];
 	// per card of the Apps section, in its order: web, iPhone, Android, desktop
 	const appLinks: Link[][] = $derived([
 		[
 			{ label: c.hero.send, href: path(lang, 'send') },
 			{ label: c.hero.recv, href: path(lang, 'recv') }
 		],
-		store('App Store', STORES.appStore),
-		store('Google Play', STORES.googlePlay),
+		[{ label: 'App Store', href: APP_STORE, external: true }],
+		[{ label: c.apps.apk, href: asset('android.apk'), external: true }],
 		[
 			{ label: 'macOS', href: asset('macos-universal.dmg'), external: true },
 			{ label: 'Windows', href: asset('windows-x86_64.zip'), external: true },
@@ -37,10 +35,6 @@
 			{ label: 'Linux ARM64', href: asset('linux-aarch64.tar.gz'), external: true }
 		]
 	]);
-	const stores = [
-		{ name: 'App Store', url: STORES.appStore },
-		{ name: 'Google Play', url: STORES.googlePlay }
-	];
 
 	// the other language: remembered, then opened (the redirect in app.html honours the choice)
 	function switchLang() {
@@ -150,8 +144,6 @@
 								<a class="store" href={l.href} rel={l.external ? 'external' : undefined}
 									>{l.label}</a
 								>
-							{:else}
-								<span class="store soon">{c.soon}</span>
 							{/each}
 						</div>
 					</li>
@@ -203,13 +195,7 @@
 					<h3>{c.pricing.store.name}</h3>
 					<p class="price">{c.pricing.store.price} <small>{c.pricing.store.per}</small></p>
 					<div class="stores">
-						{#if stores.some((s) => s.url)}
-							{#each stores as s (s.name)}
-								{#if s.url}<a class="store" href={s.url} rel="external">{s.name}</a>{/if}
-							{/each}
-						{:else}
-							<span class="store soon">{c.soon}</span>
-						{/if}
+						<a class="store" href={APP_STORE} rel="external">App Store</a>
 					</div>
 				</div>
 			</div>
@@ -652,10 +638,6 @@
 		text-decoration: none;
 		color: var(--text);
 		border: 1px solid var(--line-2);
-	}
-	.store.soon {
-		color: var(--faint);
-		border-style: dashed;
 	}
 	@media (max-width: 900px) {
 		.plans {

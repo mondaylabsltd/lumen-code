@@ -12,7 +12,7 @@ val srcRoot: File = rootDir.parentFile
 // Release signing comes from the git-ignored keystore.properties next to settings.gradle.kts
 // (storeFile, storePassword, keyAlias, keyPassword; see store/README.md). Without it release
 // builds are left unsigned rather than signed with the debug key, so a debug-signed release
-// can never reach Google Play.
+// can never be published (scripts/release-apk.sh also checks the certificate).
 val keystore = rootProject.file("keystore.properties").takeIf { it.exists() }
     ?.let { file -> Properties().apply { file.inputStream().use(::load) } }
 

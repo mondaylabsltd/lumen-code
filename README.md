@@ -50,9 +50,9 @@ The native apps do the same transfer on one shared Rust core ([`src/app`](src/ap
 | Android 10+ | Jetpack Compose | `cd src/android && ./gradlew :app:installDebug` | [src/android](src/android/README.md) |
 | macOS, Windows, Linux | GPUI | `cd src/desktop && cargo run --release` | [src/desktop](src/desktop/README.md) |
 
-Desktop builds are on the [Releases](https://github.com/mondaylabsltd/lumen-code/releases) page: a signed and notarized macOS image, and Windows and Linux archives. The desktop app is tested on macOS. The Windows and Linux builds, webcam included, are new and have not yet been tried on real machines.
+Desktop builds and the Android app are on the [Releases](https://github.com/mondaylabsltd/lumen-code/releases) page: a signed and notarized macOS image, Windows and Linux archives, and a signed APK. The desktop app is tested on macOS. The Windows and Linux builds, webcam included, are new and have not yet been tried on real machines.
 
-The iPhone and Android apps are coming to the App Store and Google Play at US$2.99, paid once (no subscription, no in-app purchases, no ads). The web version and the desktop builds stay free, and anyone can build every app from this repository for free.
+The iPhone app is on the [App Store](https://apps.apple.com/app/lumen-code/id6838220301) at US$2.99, paid once (no subscription, no in-app purchases, no ads). The web version, the desktop builds and the Android APK are free, and anyone can build every app from this repository for free.
 
 ## Use it in your own project
 

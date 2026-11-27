@@ -3,13 +3,11 @@
 // estimates or competitor benchmarks. Their scope is recorded in docs/guide/04-performance.md.
 import type { Lang } from './i18n';
 
-/** One price worldwide for the iPhone and Android apps, paid once; each store converts it. */
+/** One price worldwide for the iPhone app, paid once; the App Store converts it. */
 export const PRICE = 'US$2.99';
-/** Store pages, once the apps are published; until then the page says "coming soon". */
-export const STORES: { appStore: string | null; googlePlay: string | null } = {
-	appStore: null,
-	googlePlay: null
-};
+/** The iPhone app (no country in the path: Apple opens the visitor's own storefront). The
+ * Android app is not in a store: a signed APK on each GitHub release. */
+export const APP_STORE = 'https://apps.apple.com/app/lumen-code/id6838220301';
 
 interface Plan {
 	name: string;
@@ -33,11 +31,10 @@ export interface Landing {
 		note: string;
 		more: string;
 	};
-	apps: { title: string; items: { name: string; req: string }[] };
+	apps: { title: string; apk: string; items: { name: string; req: string }[] };
 	pricing: { title: string; lead: string; build: Plan; store: Plan; note: string };
 	faq: { title: string; items: { q: string; a: string }[] };
 	cta: { title: string };
-	soon: string;
 	license: string;
 }
 
@@ -64,6 +61,7 @@ const en: Landing = {
 	},
 	apps: {
 		title: 'Apps',
+		apk: 'Download APK',
 		items: [
 			{
 				name: 'Web',
@@ -85,16 +83,16 @@ const en: Landing = {
 	},
 	pricing: {
 		title: 'Pricing',
-		lead: 'The web version is free. The store app and the one you build yourself are the same app; buying it saves the build and supports Lumen Code’s maintenance.',
+		lead: 'The web, desktop and Android apps are free. The iPhone app from the App Store and the one you build yourself are the same app; buying it saves the build and supports Lumen Code’s maintenance.',
 		build: {
 			name: 'Build it yourself',
 			price: 'Free',
 			per: 'forever',
-			points: ['Needs Android Studio, or Xcode on a Mac'],
+			points: ['Needs Xcode on a Mac'],
 			action: 'How to build'
 		},
-		store: { name: 'Google Play and App Store', price: PRICE, per: 'once', points: [] },
-		note: 'No subscription. Android and iPhone are purchased separately. Final pricing will be shown on each store page once the apps are available.'
+		store: { name: 'App Store', price: PRICE, per: 'once', points: [] },
+		note: 'No subscription. The Android app is free: a signed APK with every GitHub release.'
 	},
 	faq: {
 		title: 'Questions',
@@ -120,7 +118,6 @@ const en: Landing = {
 	cta: {
 		title: 'Try it with two devices you already have.'
 	},
-	soon: 'Coming soon',
 	license: 'Open source under the MIT License.'
 };
 
@@ -143,6 +140,7 @@ const zh: Landing = {
 	},
 	apps: {
 		title: '应用',
+		apk: '下载 APK',
 		items: [
 			{
 				name: '网页',
@@ -164,16 +162,16 @@ const zh: Landing = {
 	},
 	pricing: {
 		title: '定价',
-		lead: '网页版免费。商店版和自己编译的是同一个应用；买商店版省去编译，也支持 Lumen Code 的持续维护。',
+		lead: '网页版、桌面版和 Android 应用免费。App Store 上的 iPhone 应用和自己编译的是同一个应用；买商店版省去编译，也支持 Lumen Code 的持续维护。',
 		build: {
 			name: '自己编译',
 			price: '免费',
 			per: '永久',
-			points: ['需要 Android Studio，或 Mac 上的 Xcode'],
+			points: ['需要 Mac 上的 Xcode'],
 			action: '怎样编译'
 		},
-		store: { name: 'Google Play 与 App Store', price: PRICE, per: '一次性', points: [] },
-		note: '无需订阅。Android 与 iPhone 分别购买，实际价格以上架后的商店页面为准。'
+		store: { name: 'App Store', price: PRICE, per: '一次性', points: [] },
+		note: '无需订阅。Android 应用免费，每个 GitHub 版本都附带签名 APK。'
 	},
 	faq: {
 		title: '常见问题',
@@ -197,7 +195,6 @@ const zh: Landing = {
 		]
 	},
 	cta: { title: '用手边的两台设备试试。' },
-	soon: '即将上架',
 	license: '以 MIT 许可证开源。'
 };
 
